@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pencatatan Keterlambatan Siswa - STP2K SMKN 2 Kendal</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            margin: 0;
+            font-size: 1.1em;
+        }
+
+        .login-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .main-content {
+            display: none;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 15px;
+            padding: 5px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 15px 20px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #7f8c8d;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-weight: 600;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ecf0f1;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .alert-warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .user-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .nav-tab {
+                margin-bottom: 5px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏫 Sistem Pencatatan Keterlambatan Siswa</h1>
+            <p>STP2K SMKN 2 Kendal - Sistem Informasi Terpadu</p>
+            <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin-top: 15px; text-align: left;">
+                <strong>📋 Konfigurasi Spreadsheet (Tanpa API Key!):</strong><br>
+                <small>
+                    1. Buat Google Spreadsheet dengan 2 sheet: <strong>GuruPiket</strong> dan <strong>DaftarSiswa</strong><br>
+                    2. Sheet GuruPiket: Kolom A=Username, B=Password, C=NamaLengkap<br>
+                    3. Sheet DaftarSiswa: Kolom A=NISN, B=Nama, C=Kelas, D=Jurusan, E=Rombel, F=Absen<br>
+                    4. <strong>Bagikan spreadsheet sebagai "Anyone with the link can view"</strong><br>
+                    5. Ganti SPREADSHEET_ID di kode dengan ID dari URL spreadsheet Anda<br>
+                    6. ID Spreadsheet ada di URL: docs.google.com/spreadsheets/d/<strong>ID_INI</strong>/edit
+                </small>
+            </div>
+        </div>
+
+        <!-- Login Section -->
+        <div id="loginSection" class="login-section">
+            <h2 style="text-align: center; color: #2c3e50; margin-bottom: 25px;">🔐 Login Guru Piket</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Nama Pengguna:</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Kata Sandi:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Masuk Sistem</button>
+            </form>
+            <div id="loginAlert"></div>
+        </div>
+
+        <!-- Main Content -->
+        <div id="mainContent" class="main-content">
+            <!-- User Info -->
+            <div class="user-info">
+                <div>
+                    <strong>Selamat datang, <span id="currentUserName"></span></strong><br>
+                    <small>Guru Piket - <span id="currentDate"></span></small>
+                </div>
+                <button class="logout-btn" onclick="logout()">Keluar</button>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalStudents">0</div>
+                    <div class="stat-label">Total Siswa</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="todayLate">0</div>
+                    <div class="stat-label">Terlambat Hari Ini</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="thisWeekLate">0</div>
+                    <div class="stat-label">Terlambat Minggu Ini</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="thisMonthLate">0</div>
+                    <div class="stat-label">Terlambat Bulan Ini</div>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="showTab('recordLate')">📝 Catat Keterlambatan</button>
+                <button class="nav-tab" onclick="showTab('studentList')">👥 Daftar Siswa</button>
+                <button class="nav-tab" onclick="showTab('lateRecords')">📊 Rekap Keterlambatan</button>
+                <button class="nav-tab" onclick="showTab('manageData')">⚙️ Kelola Data</button>
+            </div>
+
+            <!-- Record Late Tab -->
+            <div id="recordLate" class="tab-content active">
+                <h3>📝 Pencatatan Keterlambatan Siswa</h3>
+                <form id="lateForm">
+                    <div class="form-group">
+                        <label for="searchStudent">Cari Siswa (NISN/Nama):</label>
+                        <input type="text" id="searchStudent" placeholder="Ketik NISN atau nama siswa..." oninput="searchStudentForLate()">
+                        <div id="studentSuggestions" style="margin-top: 10px;"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="selectedStudent">Siswa Terpilih:</label>
+                        <input type="text" id="selectedStudent" readonly style="background-color: #f8f9fa;">
+                        <input type="hidden" id="selectedNISN">
+                    </div>
+                    <div class="form-group">
+                        <label for="lateTime">Waktu Keterlambatan:</label>
+                        <input type="time" id="lateTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lateReason">Alasan Keterlambatan:</label>
+                        <select id="lateReason" required>
+                            <option value="">Pilih alasan...</option>
+                            <option value="Terlambat bangun">Terlambat bangun</option>
+                            <option value="Kendaraan rusak">Kendaraan rusak</option>
+                            <option value="Macet">Macet</option>
+                            <option value="Hujan">Hujan</option>
+                            <option value="Sakit">Sakit</option>
+                            <option value="Urusan keluarga">Urusan keluarga</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">💾 Simpan Keterlambatan</button>
+                </form>
+                <div id="lateAlert"></div>
+            </div>
+
+            <!-- Student List Tab -->
+            <div id="studentList" class="tab-content">
+                <h3>👥 Daftar Siswa</h3>
+                <input type="text" class="search-box" id="studentSearch" placeholder="🔍 Cari siswa berdasarkan NISN, nama, kelas, atau jurusan..." oninput="filterStudents()">
+                <div class="table-container">
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>NISN</th>
+                                <th>Nama</th>
+                                <th>Kelas</th>
+                                <th>Jurusan</th>
+                                <th>Rombel</th>
+                                <th>No. Absen</th>
+                                <th>Total Terlambat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Late Records Tab -->
+            <div id="lateRecords" class="tab-content">
+                <h3>📊 Rekap Keterlambatan</h3>
+                <div style="margin-bottom: 20px;">
+                    <label for="filterDate">Filter Tanggal:</label>
+                    <input type="date" id="filterDate" onchange="filterLateRecords()">
+                    <label for="filterClass" style="margin-left: 20px;">Filter Kelas:</label>
+                    <select id="filterClass" onchange="filterLateRecords()">
+                        <option value="">Semua Kelas</option>
+                    </select>
+                    <button class="btn btn-success" onclick="exportToCSV()">📥 Export CSV</button>
+                </div>
+                <div class="table-container">
+                    <table id="lateRecordsTable">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Hari</th>
+                                <th>NISN</th>
+                                <th>Nama</th>
+                                <th>Kelas</th>
+                                <th>Waktu</th>
+                                <th>Alasan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lateRecordsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Manage Data Tab -->
+            <div id="manageData" class="tab-content">
+                <h3>⚙️ Kelola Data</h3>
+                
+                <!-- Add Student Form -->
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 25px;">
+                    <h4>➕ Tambah Siswa Baru</h4>
+                    <form id="addStudentForm">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                            <div class="form-group">
+                                <label for="newNISN">NISN:</label>
+                                <input type="text" id="newNISN" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newName">Nama Lengkap:</label>
+                                <input type="text" id="newName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newClass">Kelas:</label>
+                                <select id="newClass" required>
+                                    <option value="">Pilih Kelas</option>
+                                    <option value="X">X</option>
+                                    <option value="XI">XI</option>
+                                    <option value="XII">XII</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="newMajor">Jurusan:</label>
+                                <select id="newMajor" required>
+                                    <option value="">Pilih Jurusan</option>
+                                    <option value="TKJ">TKJ</option>
+                                    <option value="RPL">RPL</option>
+                                    <option value="MM">MM</option>
+                                    <option value="TKR">TKR</option>
+                                    <option value="TSM">TSM</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="newRombel">Rombel:</label>
+                                <input type="number" id="newRombel" min="1" max="5" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newAbsen">No. Absen:</label>
+                                <input type="number" id="newAbsen" min="1" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success">➕ Tambah Siswa</button>
+                    </form>
+                </div>
+
+                <!-- Manage Teachers -->
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 25px;">
+                    <h4>👨‍🏫 Kelola Guru Piket</h4>
+                    <form id="addTeacherForm">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                            <div class="form-group">
+                                <label for="teacherUsername">Username:</label>
+                                <input type="text" id="teacherUsername" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="teacherPassword">Password:</label>
+                                <input type="password" id="teacherPassword" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="teacherFullName">Nama Lengkap:</label>
+                                <input type="text" id="teacherFullName" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success">➕ Tambah Guru</button>
+                    </form>
+                </div>
+
+                <!-- Data Management Actions -->
+                <div style="background: #fff3cd; padding: 20px; border-radius: 10px;">
+                    <h4>🗂️ Manajemen Data</h4>
+                    <button class="btn btn-warning" onclick="clearAllLateRecords()">🗑️ Hapus Semua Rekap</button>
+                    <button class="btn btn-primary" onclick="backupData()">💾 Backup Data</button>
+                    <button class="btn btn-danger" onclick="resetSystem()">⚠️ Reset Sistem</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Spreadsheet Configuration (Tanpa API Key!)
+        const SPREADSHEET_ID = '1eZUZqc43xeWzcBR2sGc17d9w2XTBR_HPatN5RXR-6cEE'; // Ganti dengan ID spreadsheet Anda
+        // Tidak perlu API Key! Cukup bagikan spreadsheet sebagai "Anyone with the link can view"
+        
+        // Data Storage
+        let teachers = [];
+        let isLoadingTeachers = false;
+
+        let students = [
+            { nisn: '1234567890', name: 'Ahmad Rizki Pratama', class: 'XII', major: 'TKJ', rombel: 1, absen: 1 },
+            { nisn: '1234567891', name: 'Siti Nurhaliza', class: 'XII', major: 'RPL', rombel: 1, absen: 2 },
+            { nisn: '1234567892', name: 'Budi Setiawan', class: 'XI', major: 'MM', rombel: 2, absen: 3 },
+            { nisn: '1234567893', name: 'Dewi Sartika', class: 'XI', major: 'TKR', rombel: 1, absen: 4 },
+            { nisn: '1234567894', name: 'Andi Wijaya', class: 'X', major: 'TSM', rombel: 1, absen: 5 }
+        ];
+
+        let lateRecords = [];
+        let currentUser = null;
+
+        // Google Sheets Functions (Tanpa API Key!)
+        async function loadTeachersFromSheet() {
+            if (isLoadingTeachers) return;
+            isLoadingTeachers = true;
+            
+            try {
+                // Menggunakan CSV export URL yang tidak memerlukan API Key
+                const csvUrl = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:csv&sheet=GuruPiket`;
+                const response = await fetch(csvUrl);
+                const csvText = await response.text();
+                
+                // Parse CSV data
+                const lines = csvText.split('\n').filter(line => line.trim());
+                if (lines.length > 1) {
+                    // Skip header row (index 0)
+                    teachers = lines.slice(1).map(line => {
+                        // Simple CSV parsing (handles quoted fields)
+                        const row = line.split(',').map(cell => cell.replace(/"/g, '').trim());
+                        return {
+                            username: row[0] || '',
+                            password: row[1] || '',
+                            fullName: row[2] || ''
+                        };
+                    }).filter(teacher => teacher.username && teacher.password);
+                    
+                    console.log('Teachers loaded from spreadsheet:', teachers.length);
+                    showAlert('loginAlert', `Berhasil memuat ${teachers.length} akun guru dari spreadsheet!`, 'success');
+                } else {
+                    throw new Error('Sheet kosong atau tidak dapat diakses');
+                }
+            } catch (error) {
+                console.error('Error loading teachers from sheet:', error);
+                // Fallback to default teachers on error
+                teachers = [
+                    { username: 'admin', password: 'admin123', fullName: 'Administrator' },
+                    { username: 'guru1', password: 'guru123', fullName: 'Budi Santoso, S.Pd' }
+                ];
+                showAlert('loginAlert', 'Tidak dapat terhubung ke spreadsheet. Menggunakan akun default. Pastikan spreadsheet dibagikan sebagai "Anyone with the link can view".', 'warning');
+            }
+            
+            isLoadingTeachers = false;
+        }
+
+        async function loadStudentsFromSheet() {
+            try {
+                // Menggunakan CSV export URL yang tidak memerlukan API Key
+                const csvUrl = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:csv&sheet=DaftarSiswa`;
+                const response = await fetch(csvUrl);
+                const csvText = await response.text();
+                
+                // Parse CSV data
+                const lines = csvText.split('\n').filter(line => line.trim());
+                if (lines.length > 1) {
+                    // Skip header row (index 0)
+                    const sheetStudents = lines.slice(1).map(line => {
+                        // Simple CSV parsing (handles quoted fields)
+                        const row = line.split(',').map(cell => cell.replace(/"/g, '').trim());
+                        return {
+                            nisn: row[0] || '',
+                            name: row[1] || '',
+                            class: row[2] || '',
+                            major: row[3] || '',
+                            rombel: parseInt(row[4]) || 1,
+                            absen: parseInt(row[5]) || 0
+                        };
+                    }).filter(student => student.nisn && student.name);
+                    
+                    // Replace existing students with sheet data
+                    students = sheetStudents;
+                    
+                    console.log('Students loaded from spreadsheet:', sheetStudents.length);
+                }
+            } catch (error) {
+                console.error('Error loading students from sheet:', error);
+                console.log('Menggunakan data siswa default');
+            }
+        }
+
+        // Catatan: Menyimpan ke spreadsheet memerlukan API Key dan autentikasi
+        // Untuk saat ini, data hanya disimpan di localStorage browser
+        // Jika ingin menyimpan ke spreadsheet, gunakan Google Apps Script atau API dengan autentikasi
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Show loading message
+            showAlert('loginAlert', 'Memuat data dari spreadsheet...', 'info');
+            
+            // Load data from spreadsheet and localStorage
+            await loadTeachersFromSheet();
+            await loadStudentsFromSheet();
+            loadData();
+            
+            updateCurrentDate();
+            updateStatistics();
+            populateStudentsTable();
+            populateClassFilter();
+            
+            // Set current time for late time input
+            const now = new Date();
+            const timeString = now.toTimeString().slice(0, 5);
+            document.getElementById('lateTime').value = timeString;
+            
+            // Clear loading message
+            document.getElementById('loginAlert').innerHTML = '';
+        });
+
+        // Load data from localStorage
+        function loadData() {
+            const savedTeachers = localStorage.getItem('stp2k_teachers');
+            const savedStudents = localStorage.getItem('stp2k_students');
+            const savedLateRecords = localStorage.getItem('stp2k_late_records');
+
+            if (savedTeachers) teachers = JSON.parse(savedTeachers);
+            if (savedStudents) students = JSON.parse(savedStudents);
+            if (savedLateRecords) lateRecords = JSON.parse(savedLateRecords);
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('stp2k_teachers', JSON.stringify(teachers));
+            localStorage.setItem('stp2k_students', JSON.stringify(students));
+            localStorage.setItem('stp2k_late_records', JSON.stringify(lateRecords));
+        }
+
+        // Login functionality
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            const teacher = teachers.find(t => t.username === username && t.password === password);
+            
+            if (teacher) {
+                currentUser = teacher;
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                document.getElementById('currentUserName').textContent = teacher.fullName;
+                showAlert('loginAlert', 'Login berhasil!', 'success');
+            } else {
+                showAlert('loginAlert', 'Username atau password salah!', 'danger');
+            }
+        });
+
+        // Logout
+        function logout() {
+            currentUser = null;
+            document.getElementById('loginSection').style.display = 'block';
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('loginForm').reset();
+            document.getElementById('loginAlert').innerHTML = '';
+        }
+
+        // Tab navigation
+        function showTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            const navTabs = document.querySelectorAll('.nav-tab');
+            navTabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Update current date
+        function updateCurrentDate() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('id-ID', options);
+        }
+
+        // Update statistics
+        function updateStatistics() {
+            const today = new Date().toDateString();
+            const thisWeek = getWeekStart(new Date());
+            const thisMonth = new Date().getMonth();
+
+            document.getElementById('totalStudents').textContent = students.length;
+            document.getElementById('todayLate').textContent = lateRecords.filter(r => 
+                new Date(r.date).toDateString() === today
+            ).length;
+            document.getElementById('thisWeekLate').textContent = lateRecords.filter(r => 
+                new Date(r.date) >= thisWeek
+            ).length;
+            document.getElementById('thisMonthLate').textContent = lateRecords.filter(r => 
+                new Date(r.date).getMonth() === thisMonth
+            ).length;
+        }
+
+        // Get week start date
+        function getWeekStart(date) {
+            const d = new Date(date);
+            const day = d.getDay();
+            const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+            return new Date(d.setDate(diff));
+        }
+
+        // Search student for late recording
+        function searchStudentForLate() {
+            const query = document.getElementById('searchStudent').value.toLowerCase();
+            const suggestions = document.getElementById('studentSuggestions');
+            
+            if (query.length < 2) {
+                suggestions.innerHTML = '';
+                return;
+            }
+
+            const matches = students.filter(s => 
+                s.nisn.includes(query) || 
+                s.name.toLowerCase().includes(query)
+            ).slice(0, 5);
+
+            suggestions.innerHTML = matches.map(s => `
+                <div style="padding: 10px; border: 1px solid #ddd; margin: 2px 0; cursor: pointer; border-radius: 5px;" 
+                     onclick="selectStudent('${s.nisn}', '${s.name}', '${s.class}', '${s.major}', '${s.rombel}')">
+                    <strong>${s.name}</strong> - ${s.nisn} (${s.class} ${s.major} ${s.rombel})
+                </div>
+            `).join('');
+        }
+
+        // Select student
+        function selectStudent(nisn, name, kelas, jurusan, rombel) {
+            document.getElementById('selectedNISN').value = nisn;
+            document.getElementById('selectedStudent').value = `${name} - ${nisn} (${kelas} ${jurusan} ${rombel})`;
+            document.getElementById('studentSuggestions').innerHTML = '';
+            document.getElementById('searchStudent').value = '';
+        }
+
+        // Record late form
+        document.getElementById('lateForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const nisn = document.getElementById('selectedNISN').value;
+            const time = document.getElementById('lateTime').value;
+            const reason = document.getElementById('lateReason').value;
+
+            if (!nisn) {
+                showAlert('lateAlert', 'Pilih siswa terlebih dahulu!', 'danger');
+                return;
+            }
+
+            const student = students.find(s => s.nisn === nisn);
+            const now = new Date();
+            
+            const lateRecord = {
+                id: Date.now(),
+                date: now.toISOString().split('T')[0],
+                day: now.toLocaleDateString('id-ID', { weekday: 'long' }),
+                nisn: student.nisn,
+                name: student.name,
+                class: student.class,
+                major: student.major,
+                rombel: student.rombel,
+                absen: student.absen,
+                time: time,
+                reason: reason,
+                recordedBy: currentUser.fullName
+            };
+
+            // Save to local storage
+            lateRecords.push(lateRecord);
+            saveData();
+            
+            updateStatistics();
+            populateLateRecordsTable();
+            
+            this.reset();
+            document.getElementById('selectedStudent').value = '';
+            document.getElementById('selectedNISN').value = '';
+            
+            // Set current time again
+            const timeString = new Date().toTimeString().slice(0, 5);
+            document.getElementById('lateTime').value = timeString;
+            
+            showAlert('lateAlert', 'Keterlambatan berhasil dicatat dan disimpan!', 'success');
+        });
+
+        // Populate students table
+        function populateStudentsTable() {
+            const tbody = document.getElementById('studentsTableBody');
+            tbody.innerHTML = students.map(student => {
+                const lateCount = lateRecords.filter(r => r.nisn === student.nisn).length;
+                return `
+                    <tr>
+                        <td>${student.nisn}</td>
+                        <td>${student.name}</td>
+                        <td>${student.class}</td>
+                        <td>${student.major}</td>
+                        <td>${student.rombel}</td>
+                        <td>${student.absen}</td>
+                        <td><span style="background: ${lateCount > 5 ? '#ff4757' : lateCount > 2 ? '#ffa502' : '#2ed573'}; color: white; padding: 5px 10px; border-radius: 15px;">${lateCount}</span></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Filter students
+        function filterStudents() {
+            const query = document.getElementById('studentSearch').value.toLowerCase();
+            const rows = document.querySelectorAll('#studentsTableBody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(query) ? '' : 'none';
+            });
+        }
+
+        // Populate class filter
+        function populateClassFilter() {
+            const classes = [...new Set(students.map(s => `${s.class} ${s.major} ${s.rombel}`))];
+            const select = document.getElementById('filterClass');
+            
+            select.innerHTML = '<option value="">Semua Kelas</option>' + 
+                classes.map(c => `<option value="${c}">${c}</option>`).join('');
+        }
+
+        // Populate late records table
+        function populateLateRecordsTable() {
+            const tbody = document.getElementById('lateRecordsTableBody');
+            const sortedRecords = [...lateRecords].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            tbody.innerHTML = sortedRecords.map(record => `
+                <tr>
+                    <td>${new Date(record.date).toLocaleDateString('id-ID')}</td>
+                    <td>${record.day}</td>
+                    <td>${record.nisn}</td>
+                    <td>${record.name}</td>
+                    <td>${record.class} ${record.major} ${record.rombel}</td>
+                    <td>${record.time}</td>
+                    <td>${record.reason}</td>
+                    <td>
+                        <button class="btn btn-danger" onclick="deleteLateRecord(${record.id})" style="padding: 5px 10px; font-size: 12px;">🗑️ Hapus</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Filter late records
+        function filterLateRecords() {
+            const dateFilter = document.getElementById('filterDate').value;
+            const classFilter = document.getElementById('filterClass').value;
+            
+            let filteredRecords = lateRecords;
+            
+            if (dateFilter) {
+                filteredRecords = filteredRecords.filter(r => r.date === dateFilter);
+            }
+            
+            if (classFilter) {
+                filteredRecords = filteredRecords.filter(r => 
+                    `${r.class} ${r.major} ${r.rombel}` === classFilter
+                );
+            }
+            
+            const tbody = document.getElementById('lateRecordsTableBody');
+            const sortedRecords = [...filteredRecords].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            tbody.innerHTML = sortedRecords.map(record => `
+                <tr>
+                    <td>${new Date(record.date).toLocaleDateString('id-ID')}</td>
+                    <td>${record.day}</td>
+                    <td>${record.nisn}</td>
+                    <td>${record.name}</td>
+                    <td>${record.class} ${record.major} ${record.rombel}</td>
+                    <td>${record.time}</td>
+                    <td>${record.reason}</td>
+                    <td>
+                        <button class="btn btn-danger" onclick="deleteLateRecord(${record.id})" style="padding: 5px 10px; font-size: 12px;">🗑️ Hapus</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Delete late record
+        function deleteLateRecord(id) {
+            if (confirm('Yakin ingin menghapus data keterlambatan ini?')) {
+                lateRecords = lateRecords.filter(r => r.id !== id);
+                saveData();
+                updateStatistics();
+                populateLateRecordsTable();
+            }
+        }
+
+        // Add student form
+        document.getElementById('addStudentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newStudent = {
+                nisn: document.getElementById('newNISN').value,
+                name: document.getElementById('newName').value,
+                class: document.getElementById('newClass').value,
+                major: document.getElementById('newMajor').value,
+                rombel: parseInt(document.getElementById('newRombel').value),
+                absen: parseInt(document.getElementById('newAbsen').value)
+            };
+
+            // Check if NISN already exists
+            if (students.find(s => s.nisn === newStudent.nisn)) {
+                alert('NISN sudah terdaftar!');
+                return;
+            }
+
+            students.push(newStudent);
+            saveData();
+            updateStatistics();
+            populateStudentsTable();
+            populateClassFilter();
+            this.reset();
+            alert('Siswa berhasil ditambahkan!');
+        });
+
+        // Add teacher form
+        document.getElementById('addTeacherForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newTeacher = {
+                username: document.getElementById('teacherUsername').value,
+                password: document.getElementById('teacherPassword').value,
+                fullName: document.getElementById('teacherFullName').value
+            };
+
+            // Check if username already exists
+            if (teachers.find(t => t.username === newTeacher.username)) {
+                alert('Username sudah terdaftar!');
+                return;
+            }
+
+            teachers.push(newTeacher);
+            saveData();
+            this.reset();
+            alert('Guru berhasil ditambahkan!');
+        });
+
+        // Export to CSV
+        function exportToCSV() {
+            const headers = ['Tanggal', 'Hari', 'NISN', 'Nama', 'Kelas', 'Jurusan', 'Rombel', 'Waktu', 'Alasan'];
+            const csvContent = [
+                headers.join(','),
+                ...lateRecords.map(record => [
+                    record.date,
+                    record.day,
+                    record.nisn,
+                    `"${record.name}"`,
+                    record.class,
+                    record.major,
+                    record.rombel,
+                    record.time,
+                    `"${record.reason}"`
+                ].join(','))
+            ].join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `rekap_keterlambatan_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Clear all late records
+        function clearAllLateRecords() {
+            if (confirm('Yakin ingin menghapus SEMUA data keterlambatan? Tindakan ini tidak dapat dibatalkan!')) {
+                lateRecords = [];
+                saveData();
+                updateStatistics();
+                populateLateRecordsTable();
+                alert('Semua data keterlambatan berhasil dihapus!');
+            }
+        }
+
+        // Backup data
+        function backupData() {
+            const backupData = {
+                teachers: teachers,
+                students: students,
+                lateRecords: lateRecords,
+                backupDate: new Date().toISOString()
+            };
+
+            const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: 'application/json' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `backup_stp2k_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Reset system
+        function resetSystem() {
+            if (confirm('PERINGATAN: Ini akan menghapus SEMUA data sistem! Yakin ingin melanjutkan?')) {
+                if (confirm('Konfirmasi sekali lagi: SEMUA data akan hilang!')) {
+                    localStorage.clear();
+                    location.reload();
+                }
+            }
+        }
+
+        // Show alert
+        function showAlert(elementId, message, type) {
+            const alertDiv = document.getElementById(elementId);
+            alertDiv.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            setTimeout(() => {
+                alertDiv.innerHTML = '';
+            }, 3000);
+        }
+
+        // Initialize late records table on load
+        setTimeout(() => {
+            populateLateRecordsTable();
+        }, 100);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'984ec250e6906b99',t:'MTc1ODg0Nzc0MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
